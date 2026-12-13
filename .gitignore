@@ -1,0 +1,12 @@
+# OS and editor
+.DS_Store
+.vscode/
+
+# Build outputs
+server
+client
+*.o
+*.out
+*.dSYM/
+*.zip
+results/

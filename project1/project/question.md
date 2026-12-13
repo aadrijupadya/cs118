@@ -1,0 +1,12 @@
+1) Suppose we wanted to upgrade our TCP protocol to withstand corruption. What parts of the packet should be CRCed, and why?
+
+We should CRC the entire packet (ack, seq, length, payload, flags) except unused since we don't really make use of it. Since our protocol depends on ack and seq for tracking acknowledgements and ordering data, length for splitting packets based on payload size, payload for transmitting data, and flags for identifying packet types, any of these metadata being corrupted would cause incorrect behavior or lost/corrupt data.
+
+2) Suppose a malicious sender found that Claude had decided to use our class' TCP implementation in production. What could the sender do to make the receiver's memory usage grow without bound? What assumption about sequence numbers does our implementation rely on that the malicious sender can violate?
+
+The sender can repeatedly send packets that are out of order packets compared to what the receiver is waiting for, without receiving ACKs. This would cause us to store them in our out-of-order buffer, which would grow indefinitely until we exhausted our system's memory. Our assumption currently is that the sender will respect the maximum window size of 20,240 bytes
+and wait for ACKs before sending more data. We can prevent this by enforcing the window size in the receiver instead of jus trusting sender to follow it.
+
+3) Why do we randomize the initial sequence number? Is randomization actually necessary for this project, or could we simply start every connection at SEQ = 0? Why does the official TCP protocol do / not do it?
+
+We randomize the initial sequence number because it helps us differentiate between packets from older connections and current ones (delayed packets from previous connections can be accepted as part of new one, if seq always starts at 0). For our project, we don't necessarily need it, since we are testing individual connections from one device, so starting at SEQ=0 could work. Official TCP usually handles more connections and more devices, so they need unpredictable initial sequence numbers to prevent both the reliability problem with old packets, and also for security reasons, as it makes it harder for attackers to guess sequence numbers and try to hijack/inject a packet.
