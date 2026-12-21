@@ -2,11 +2,13 @@
 
 My projects for CS 118, Computer Networks, at UCLA (Fall 2026). Across the three of them, the work goes from sending raw datagrams to running an authenticated, encrypted channel over UDP.
 
-| Project | Topic | Language |
-|---|---|---|
-| [Project 0](project0starterf26/) | UDP sockets | C |
-| [Project 1](project1/) | Reliable transport over UDP | C++ |
-| [Project 2](project2starterf26/) | Security layer over the transport | C / C++ |
+| Project | Topic | Language | Docs |
+|---|---|---|---|
+| [Project 0](project0starterf26/) | UDP sockets | C | [Architecture](project0starterf26/ARCHITECTURE.md) · [Design decisions](project0starterf26/DESIGN_DECISIONS.md) |
+| [Project 1](project1/) | Reliable transport over UDP | C++ | [Architecture](project1/ARCHITECTURE.md) · [Design decisions](project1/DESIGN_DECISIONS.md) |
+| [Project 2](project2starterf26/) | Security layer over the transport | C / C++ | [Architecture](project2starterf26/ARCHITECTURE.md) · [Design decisions](project2starterf26/DESIGN_DECISIONS.md) |
+
+Each project folder has a README (build, run, file layout), an architecture doc (how the pieces fit together), and a design-decisions doc (what was chosen, why, what it costs, and known limitations).
 
 ## Project 0: UDP sockets
 
@@ -34,7 +36,7 @@ A TLS-inspired handshake and encrypted data channel on top of a reliable transpo
 - AES-256-CBC encryption with HMAC-SHA256 integrity checks
 - Messages encoded as type-length-value (TLV) records
 
-The transport layer and the OpenSSL wrappers (`security.c`, `security.h`) come from the course starter code. My work is mainly the handshake and record handling in [sec.c](project2starterf26/project/sec.c). Design notes are in the [project README](project2starterf26/project/README.md).
+The transport layer and the OpenSSL wrappers (`security.c`, `security.h`) come from the course starter code. My work is mainly the handshake and record handling in [sec.c](project2starterf26/project/sec.c). My submitted design notes and conceptual answers are in the [project README](project2starterf26/project/README.md).
 
 ## Building and running
 
